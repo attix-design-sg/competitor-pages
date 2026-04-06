@@ -1,0 +1,87 @@
+name: Notify — Midas Link Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      signal:
+        description: 'Performance signal label'
+        required: true
+        default: 'Steady Growth'
+      headline:
+        description: 'Narrative headline'
+        required: true
+      overall_return:
+        description: 'Overall return since inception'
+        required: false
+        default: 'N/A'
+      cagr:
+        description: 'Annualised return (CAGR)'
+        required: false
+        default: 'N/A'
+      sharpe:
+        description: 'Sharpe ratio'
+        required: false
+        default: 'N/A'
+      max_drawdown:
+        description: 'Max drawdown'
+        required: false
+        default: 'N/A'
+      win_rate:
+        description: 'Daily win rate'
+        required: false
+        default: 'N/A'
+      status:
+        description: 'success or failure'
+        required: false
+        default: 'success'
+      error_detail:
+        description: 'Error detail if status=failure'
+        required: false
+        default: ''
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Telegram notification
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          STATUS="${{ github.event.inputs.status }}"
+          SIG="${{ github.event.inputs.signal }}"
+
+          if [ "$STATUS" = "failure" ]; then
+            TEXT="🔴 *Midas Link — Refresh Failed*
+
+${{ github.event.inputs.error_detail }}
+
+Manual check needed."
+          else
+            case "$SIG" in
+              "Peak Performance")   SIGICON="🚀" ;;
+              "Steady Growth")      SIGICON="📈" ;;
+              "Risk-Adjusted Edge") SIGICON="⚖️" ;;
+              "Monitoring")         SIGICON="👁️" ;;
+              *)                    SIGICON="📊" ;;
+            esac
+
+            TEXT="${SIGICON} *Midas Link — Daily Update*
+
+*${SIG}* · ${{ github.event.inputs.headline }}
+
+Performance (since Apr 2025 inception):
+• Return: ${{ github.event.inputs.overall_return }}
+• CAGR: ${{ github.event.inputs.cagr }}
+• Sharpe: ${{ github.event.inputs.sharpe }}
+• Max Drawdown: ${{ github.event.inputs.max_drawdown }}
+• Daily Win Rate: ${{ github.event.inputs.win_rate }}
+
+👉 https://tradealgo-landing.vercel.app/products/midas-link"
+          fi
+
+          curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -d chat_id="${CHAT_ID}" \
+            -d parse_mode="Markdown" \
+            -d disable_web_page_preview="true" \
+            --data-urlencode text="${TEXT}"

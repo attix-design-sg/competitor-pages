@@ -1,0 +1,94 @@
+name: Refresh Midas Link Performance
+
+on:
+  # Runs Mon–Fri at 10:00 AM ET (15:00 UTC) — after the daily market-open rebalance
+  schedule:
+    - cron: '0 15 * * 1-5'
+  # Allow manual trigger from GitHub Actions UI
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # needed to commit the updated data file back
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Refresh Midas Link data from Google Sheets
+        env:
+          GOOGLE_SHEETS_API_KEY: ${{ secrets.GOOGLE_SHEETS_API_KEY }}
+          ANTHROPIC_API_KEY:     ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/refresh-midas-link.js
+
+      - name: Commit updated data file
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore: refresh Midas Link performance data [skip ci]'
+          file_pattern: 'src/data/midasLink.js'
+          commit_author: 'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
+
+      - name: Telegram — Midas Link update
+        if: always()
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL:   ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SITE_URL:  https://tradealgo-landing.vercel.app/products/midas-link
+        run: |
+          if [ ! -f /tmp/midas-link-summary.json ]; then
+            TEXT="🔴 *Midas Link — Refresh Failed*
+
+The daily data refresh did not complete. Check the Google Sheets API key and sheet sharing settings.
+
+👉 [View run log](${RUN_URL})"
+          else
+            RET=$(node  -e "const d=require('/tmp/midas-link-summary.json'); process.stdout.write(d.overallReturn??'N/A')")
+            SHP=$(node  -e "const d=require('/tmp/midas-link-summary.json'); process.stdout.write(d.sharpe??'N/A')")
+            DD=$(node   -e "const d=require('/tmp/midas-link-summary.json'); process.stdout.write(d.maxDrawdown??'N/A')")
+            WR=$(node   -e "const d=require('/tmp/midas-link-summary.json'); process.stdout.write(d.winRate??'N/A')")
+            CAGR=$(node -e "const d=require('/tmp/midas-link-summary.json'); process.stdout.write(d.cagr??'N/A')")
+            SIG=$(node  -e "const d=require('/tmp/midas-link-summary.json'); process.stdout.write(d.signal??'N/A')")
+            HL=$(node   -e "const d=require('/tmp/midas-link-summary.json'); process.stdout.write(d.headline??'')")
+
+            case "$SIG" in
+              "Peak Performance")   SIGICON="🚀" ;;
+              "Steady Growth")      SIGICON="📈" ;;
+              "Risk-Adjusted Edge") SIGICON="⚖️" ;;
+              "Monitoring")         SIGICON="👁️" ;;
+              *)                    SIGICON="📊" ;;
+            esac
+
+            TEXT="${SIGICON} *Midas Link — Daily Rebalance Update*
+
+*${SIG}* · ${HL}
+
+Performance (since Apr 2025 inception):
+• Return: ${RET}
+• CAGR: ${CAGR}
+• Sharpe: ${SHP}
+• Max Drawdown: ${DD}
+• Daily Win Rate: ${WR}
+
+👉 [View live on site](${SITE_URL}) · [Run log](${RUN_URL})"
+          fi
+
+          curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -d chat_id="${CHAT_ID}" \
+            -d parse_mode="Markdown" \
+            -d disable_web_page_preview="true" \
+            --data-urlencode text="${TEXT}"

@@ -1,0 +1,244 @@
+name: Vet Wealth Series Page
+
+# ─────────────────────────────────────────────────────────────────────────────
+# FLOW
+#   Manual changes:  push to `staging` → vet → pass? push to main + alert
+#                                              fail? alert + links, main untouched
+#   Auto-refresh:    refresh-performance.yml commits wealthSeries.js to main
+#                    → vet runs as a notification-only check (already in prod)
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  push:
+    branches:
+      - staging   # manual changes land here first — vet gates promotion to main
+      - main      # auto-refresh commits (wealthSeries.js) — vet runs as alert only
+    paths:
+      - 'src/components/product-detail/WealthSeries.jsx'
+      - 'src/data/wealthSeries.js'
+  workflow_dispatch:
+
+jobs:
+  vet:
+    name: Accuracy · Compliance · Narrative
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # needed to push staging → main on pass
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history needed for git push
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Wealth Series vetting agents
+        id: vet
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/vet-wealth-series.js 2>&1 | tee /tmp/vet-output.txt; exit ${PIPESTATUS[0]}
+
+      # ── On pass from staging: promote to main (triggers Vercel deploy) ──────
+
+      - name: Promote staging → main
+        if: success() && github.ref == 'refs/heads/staging'
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git push origin HEAD:main
+
+      # ── Telegram: pass ───────────────────────────────────────────────────────
+
+      - name: Telegram — pushed to prod
+        if: success() && github.ref == 'refs/heads/staging'
+        env:
+          BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID:    ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL:    ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DIFF_URL:   ${{ github.server_url }}/${{ github.repository }}/compare/main...staging
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          ACTOR:      ${{ github.actor }}
+        run: |
+          SHORT_SHA="${{ github.sha }}"
+          SHORT_SHA="${SHORT_SHA:0:7}"
+          FIRST_LINE=$(echo "$COMMIT_MSG" | head -1 | cut -c1-80)
+          TEXT="🚀 *Wealth Series — Live on Prod*
+
+📝 \`${SHORT_SHA}\` by ${ACTOR}
+_${FIRST_LINE}_
+
+All agents passed — change promoted to main:
+• Accuracy ✓  • Compliance ✓  • Narrative ✓
+
+[View run](${RUN_URL}) · [View diff](${DIFF_URL})"
+
+          curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -d chat_id="${CHAT_ID}" \
+            -d parse_mode="Markdown" \
+            -d disable_web_page_preview="true" \
+            --data-urlencode text="${TEXT}"
+
+      - name: Telegram — auto-refresh passed (main)
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID:    ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL:    ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          ACTOR:      ${{ github.actor }}
+        run: |
+          SHORT_SHA="${{ github.sha }}"
+          SHORT_SHA="${SHORT_SHA:0:7}"
+          FIRST_LINE=$(echo "$COMMIT_MSG" | head -1 | cut -c1-80)
+          TEXT="✅ *Wealth Series — Daily Refresh OK*
+
+📝 \`${SHORT_SHA}\` auto-commit
+_${FIRST_LINE}_
+
+Rebalance feed + narrative updated, all checks passed.
+
+[View run](${RUN_URL})"
+
+          curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -d chat_id="${CHAT_ID}" \
+            -d parse_mode="Markdown" \
+            -d disable_web_page_preview="true" \
+            --data-urlencode text="${TEXT}"
+
+      # ── Telegram: fail — ask y/n with 10-min timeout ─────────────────────────
+
+      - name: Telegram — ask to override (staging blocked)
+        id: ask_override
+        if: failure() && github.ref == 'refs/heads/staging'
+        env:
+          BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID:    ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL:    ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          FILE_URL:   ${{ github.server_url }}/${{ github.repository }}/blob/staging/src/components/product-detail/WealthSeries.jsx
+          DATA_URL:   ${{ github.server_url }}/${{ github.repository }}/blob/staging/src/data/wealthSeries.js
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          ACTOR:      ${{ github.actor }}
+        run: |
+          SHORT_SHA="${{ github.sha }}"
+          SHORT_SHA="${SHORT_SHA:0:7}"
+          FIRST_LINE=$(echo "$COMMIT_MSG" | head -1 | cut -c1-80)
+          ERRORS=$(grep -E "^\s+✖" /tmp/vet-output.txt | sed 's/^[[:space:]]*//' | head -6 2>/dev/null || echo "See run log for details")
+
+          # Get current update offset so we only read NEW replies
+          OFFSET=$(curl -s "https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?timeout=0&limit=1" | \
+            python3 -c "import sys,json; u=json.load(sys.stdin).get('result',[]); print(u[-1]['update_id']+1 if u else 0)")
+
+          # Send the failure alert + override prompt
+          TEXT="⚠️ *Wealth Series — Vetting Failed*
+
+📝 \`${SHORT_SHA}\` by ${ACTOR}
+_${FIRST_LINE}_
+
+Issues flagged — NOT pushed to prod:
+\`\`\`
+${ERRORS}
+\`\`\`
+
+Push to prod anyway?
+Reply \`y\` to override · \`n\` to abort
+_You have 10 minutes to respond_
+
+👉 [Full report](${RUN_URL})
+✏️ [WealthSeries.jsx](${FILE_URL}) · [wealthSeries.js](${DATA_URL})"
+
+          curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -d chat_id="${CHAT_ID}" \
+            -d parse_mode="Markdown" \
+            -d disable_web_page_preview="true" \
+            --data-urlencode text="${TEXT}"
+
+          # Poll Telegram for y/n — up to 10 minutes
+          DEADLINE=$(($(date +%s) + 600))
+          APPROVED=false
+
+          while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+            curl -s "https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?offset=${OFFSET}&timeout=10&limit=5" \
+              -o /tmp/tg-poll.json
+
+            PARSED=$(python3 - <<'PYEOF'
+import sys, json, os
+with open('/tmp/tg-poll.json') as f:
+    data = json.load(f)
+chat_id = os.environ.get('CHAT_ID', '')
+for u in data.get('result', []):
+    msg = u.get('message', {})
+    if str(msg.get('chat', {}).get('id', '')) == chat_id:
+        print(u['update_id'], msg.get('text', '').lower().strip())
+        break
+PYEOF
+)
+
+            if [ -n "$PARSED" ]; then
+              NEW_OFFSET=$(( $(echo "$PARSED" | awk '{print $1}') + 1 ))
+              REPLY=$(echo "$PARSED" | awk '{print $2}')
+              OFFSET=$NEW_OFFSET
+
+              if echo "$REPLY" | grep -qE "^(y|yes|override|push|proceed|ok)$"; then
+                APPROVED=true
+                curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+                  -d chat_id="${CHAT_ID}" \
+                  --data-urlencode text="✅ Override approved — pushing to prod."
+                break
+              elif echo "$REPLY" | grep -qE "^(n|no|deny|abort|block|stop)$"; then
+                curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+                  -d chat_id="${CHAT_ID}" \
+                  --data-urlencode text="🛑 Push aborted. Fix the issues and re-push to staging."
+                break
+              fi
+            fi
+          done
+
+          if [ "$APPROVED" = "false" ] && [ "$(date +%s)" -ge "$DEADLINE" ]; then
+            curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+              -d chat_id="${CHAT_ID}" \
+              --data-urlencode text="⏰ No response in 10 min — push aborted. Fix and re-push."
+          fi
+
+          echo "approved=$APPROVED" >> $GITHUB_OUTPUT
+
+      - name: Force push staging → main (override approved)
+        if: failure() && github.ref == 'refs/heads/staging' && steps.ask_override.outputs.approved == 'true'
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git push origin HEAD:main
+
+      - name: Telegram — auto-refresh failed (main)
+        if: failure() && github.ref == 'refs/heads/main'
+        env:
+          BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID:    ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL:    ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          FILE_URL:   ${{ github.server_url }}/${{ github.repository }}/blob/main/src/data/wealthSeries.js
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          ERRORS=$(grep -E "^\s+✖" /tmp/vet-output.txt | sed 's/^[[:space:]]*//' | head -8 || echo "See run log for details")
+          TEXT="🔴 *Wealth Series — Auto-Refresh Issues Found*
+
+Daily refresh committed to prod but agents flagged issues:
+
+\`\`\`
+${ERRORS}
+\`\`\`
+
+👉 [Full agent report](${RUN_URL})
+✏️ [Review wealthSeries.js](${FILE_URL})"
+
+          curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -d chat_id="${CHAT_ID}" \
+            -d parse_mode="Markdown" \
+            -d disable_web_page_preview="true" \
+            --data-urlencode text="${TEXT}"

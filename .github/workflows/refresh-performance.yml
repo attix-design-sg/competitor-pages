@@ -1,0 +1,51 @@
+name: Refresh Flagship Product Performance
+
+on:
+  schedule:
+    # Runs Monday-Friday at 6:30 PM ET (23:30 UTC) - after Terminal snapshot is ready
+    - cron: '30 23 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run performance refresh
+        env:
+          TRADEALGO_API_KEY: ${{ secrets.TRADEALGO_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/refresh-performance.js
+
+      - name: Commit updated data files
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore: refresh flagship performance data [skip ci]'
+          file_pattern: 'src/data/aiAlerts.js src/data/wealthSeries.js src/data/terminal.js'
+          commit_author: 'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
+
+      - name: Telegram - AI Options Alerts update
+        if: always()
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SITE_URL: https://tradealgo-landing.vercel.app/products/ai-options-alerts
+        run: bash scripts/notify-ai-alerts.sh
