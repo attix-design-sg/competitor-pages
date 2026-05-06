@@ -73,6 +73,7 @@ export default function Nav() {
         </div>
       </div>
       <div className="nav-right">
+        <Link to="/competitor" className="btn-competitor">Comp Pages</Link>
         <button className="btn-login">Login</button>
         <button className="btn-subscribe">Subscribe Free</button>
       </div>
