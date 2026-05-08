@@ -5,9 +5,9 @@ const COMPARISON = [
   {
     category: 'Core Data',
     rows: [
-      { feature: 'Dark pool data',      terminal: 'Real-time prints with % activity change vs baseline — powered by dxFeed', bbs: 'Real-time dark pool data included (varies by tier)' },
+      { feature: 'Dark pool data',      terminal: 'Real-time prints with % activity change vs baseline — professional-grade real-time data', bbs: 'Real-time dark pool data included (varies by tier)' },
       { feature: 'Options flow',         terminal: 'Sweeps, blocks, and OI data — filter by size, sentiment, expiry, ticker', bbs: 'Algorithm-driven options flow scanner — 5 alert categories' },
-      { feature: 'Data infrastructure',  terminal: 'dxFeed — professional-grade provider used by institutional desks',          bbs: 'Proprietary algorithm-based scanning infrastructure' },
+      { feature: 'Data infrastructure',  terminal: 'Professional-grade real-time data infrastructure',          bbs: 'Proprietary algorithm-based scanning infrastructure' },
     ],
   },
   {
@@ -46,21 +46,21 @@ const TERMINAL_WINS = [
     body: 'Every ticker in Terminal carries a bullish/bearish percentage score integrating options flow, dark pool data, price action, and news sentiment into a single conviction metric. BlackBoxStocks does not offer per-ticker AI sentiment scoring.',
   },
   {
-    heading: 'dxFeed professional-grade data infrastructure',
-    body: 'Terminal is powered by dxFeed — the same professional-grade data provider used by institutional trading desks. BlackBoxStocks uses a proprietary algorithm-based scanning infrastructure. For traders where data quality and latency matter, the difference in data source is worth evaluating.',
+    heading: 'Professional-grade real-time data infrastructure',
+    body: 'Terminal is powered by professional-grade real-time data infrastructure — the same calibre used by institutional trading desks. BlackBoxStocks uses a proprietary algorithm-based scanning infrastructure. For traders where data quality and latency matter, the difference in data infrastructure is worth evaluating.',
   },
   {
     heading: 'Structured daily sessions from flow and dark pool specialists',
     body: "Terminal's two daily live sessions are run by analysts who specialize specifically in reading dark pool data and options flow — Eric Armenteros (0-DTE and dark pool) and Brian Mitchell (intraday flow and discipline). BlackBoxStocks offers live trading rooms and community sessions, but the focus and format is different.",
   },
   {
-    heading: 'AI scanner + dxFeed data included — no separate subscription needed',
-    body: 'To add an AI stock scanner to BlackBoxStocks you would need a separate tool (~$100/mo). Terminal includes TradeGPT, dxFeed data, and daily live sessions all within the same subscription. The per-feature cost breakdown works in Terminal\'s favour for traders who need the full stack.',
+    heading: 'AI scanner + professional-grade data included — no separate subscription needed',
+    body: 'To add an AI stock scanner to BlackBoxStocks you would need a separate tool (~$100/mo). Terminal includes TradeGPT, professional-grade real-time data, and daily live sessions all within the same subscription. The per-feature cost breakdown works in Terminal\'s favour for traders who need the full stack.',
   },
 ]
 
 const TERMINAL_STACK = [
-  '✓  Dark pool data — dxFeed real-time prints',
+  '✓  Dark pool data — professional-grade real-time prints',
   '✓  Options flow — sweeps, blocks, OI, full filter set',
   '✓  TradeGPT AI scanner — 10,000+ tickers daily',
   '✓  2 specialist live sessions every weekday',
@@ -72,7 +72,7 @@ const BBS_STACK = [
   '•  BlackBoxStocks Premium (flow + dark pool + rooms): ~$99/mo',
   '•  + Separate AI scanner subscription: ~$100/mo',
   '•  = Estimated total: ~$200/mo across 2 platforms',
-  '•  = Proprietary data (not dxFeed professional grade)',
+  '•  = Proprietary data (not professional-grade real-time data)',
   '•  = No AI sentiment scoring layer',
   '•  = Community rooms included — strong for peer interaction',
 ]
@@ -84,11 +84,11 @@ const FAQ = [
   },
   {
     q: "What's the core difference between Terminal and BlackBoxStocks?",
-    a: "Both platforms provide real-time dark pool data and options flow. The core difference is the intelligence layer. BlackBoxStocks uses a proprietary algorithm to scan for options activity patterns and offers community trading rooms. Terminal adds TradeGPT — an AI that scans 10,000+ tickers daily and produces ranked picks with per-ticker sentiment scores — and two daily live sessions run by analysts who specialize specifically in dark pool and flow interpretation. Terminal also uses dxFeed, a professional-grade data provider used by institutional desks.",
+    a: "Both platforms provide real-time dark pool data and options flow. The core difference is the intelligence layer. BlackBoxStocks uses a proprietary algorithm to scan for options activity patterns and offers community trading rooms. Terminal adds TradeGPT — an AI that scans 10,000+ tickers daily and produces ranked picks with per-ticker sentiment scores — and two daily live sessions run by analysts who specialize specifically in dark pool and flow interpretation. Terminal also uses professional-grade real-time data infrastructure used by institutional desks.",
   },
   {
     q: 'How does the pricing compare when you factor in what\'s included?',
-    a: "BlackBoxStocks Premium runs ~$99/mo. To add an AI stock scanner to that, you'd need a separate subscription at approximately $100/mo, bringing the estimated total to around $200/mo — though without Terminal's dxFeed data quality or per-ticker sentiment scoring. Terminal at ~$249/mo includes the AI scanner, dxFeed data, sentiment scores, and two daily live sessions from specialist analysts, all in one platform. For traders who need the full stack, the all-in pricing compares well.",
+    a: "BlackBoxStocks Premium runs ~$99/mo. To add an AI stock scanner to that, you'd need a separate subscription at approximately $100/mo, bringing the estimated total to around $200/mo — though without Terminal's professional-grade data quality or per-ticker sentiment scoring. Terminal at ~$249/mo includes the AI scanner, professional-grade real-time data, sentiment scores, and two daily live sessions from specialist analysts, all in one platform. For traders who need the full stack, the all-in pricing compares well.",
   },
   {
     q: 'Does BlackBoxStocks have live analyst sessions?',
@@ -96,7 +96,7 @@ const FAQ = [
   },
   {
     q: 'Which traders is Terminal most suited for, compared to BlackBoxStocks?',
-    a: "Terminal is best suited for active traders who want dark pool data and options flow interpreted by AI — not just surfaced as raw alerts — combined with daily live analyst sessions from flow specialists. BlackBoxStocks suits traders who value a community trading room environment alongside their flow data, and who are comfortable with algorithm-based scanning without an AI conviction layer. If per-ticker sentiment scores, dxFeed data quality, and structured daily interpretation matter to you, Terminal is the more appropriate fit.",
+    a: "Terminal is best suited for active traders who want dark pool data and options flow interpreted by AI — not just surfaced as raw alerts — combined with daily live analyst sessions from flow specialists. BlackBoxStocks suits traders who value a community trading room environment alongside their flow data, and who are comfortable with algorithm-based scanning without an AI conviction layer. If per-ticker sentiment scores, professional-grade real-time data quality, and structured daily interpretation matter to you, Terminal is the more appropriate fit.",
   },
 ]
 
@@ -105,7 +105,7 @@ export default function TerminalVsBlackBoxStocks() {
 
   usePageMeta({
     title: 'Terminal vs. BlackBoxStocks (2026) | TradeAlgo',
-    description: 'Comparing Terminal and BlackBoxStocks: dxFeed-powered dark pool data, options flow, AI scanner, and daily live sessions vs. algorithmic flow scanning and community trading rooms.',
+    description: 'Comparing Terminal and BlackBoxStocks: professional-grade dark pool data, options flow, AI scanner, and daily live sessions vs. algorithmic flow scanning and community trading rooms.',
   })
 
   return (
@@ -132,7 +132,7 @@ export default function TerminalVsBlackBoxStocks() {
             </div>
           </div>
         </div>
-        <p className="cp-hero-desc">Comparing Terminal and BlackBoxStocks: dxFeed-powered dark pool data, options flow, AI scanner, and daily live sessions vs. algorithmic flow scanning and community trading rooms.</p>
+        <p className="cp-hero-desc">Comparing Terminal and BlackBoxStocks: professional-grade dark pool data, options flow, AI scanner, and daily live sessions vs. algorithmic flow scanning and community trading rooms.</p>
       </div>
 
       <div className="cp-hero-ctas">
@@ -164,9 +164,9 @@ export default function TerminalVsBlackBoxStocks() {
           <div className="cp-split-card cp-split-ws">
             <div className="cp-split-label">Terminal</div>
             <h3>Flow data + AI interpretation + specialist live sessions</h3>
-            <p>Terminal layers TradeGPT's AI scanner and per-ticker sentiment scores on top of real-time dxFeed dark pool and options flow data. Two daily live sessions from dark pool and flow specialists put the data in context every market day.</p>
+            <p>Terminal layers TradeGPT's AI scanner and per-ticker sentiment scores on top of real-time dark pool and options flow data. Two daily live sessions from dark pool and flow specialists put the data in context every market day.</p>
             <ul>
-              <li>dxFeed professional-grade data</li>
+              <li>Professional-grade real-time data</li>
               <li>TradeGPT AI scanner — 10,000+ tickers, daily ranked picks</li>
               <li>Per-ticker sentiment scores (flow + dark pool + news integrated)</li>
               <li>2 specialist live sessions daily, Mon–Fri</li>
@@ -250,7 +250,7 @@ export default function TerminalVsBlackBoxStocks() {
               <li>You want dark pool + flow + AI scanner in one integrated platform</li>
               <li>Per-ticker AI sentiment scoring matters to your decision-making</li>
               <li>You want specialist-led daily sessions focused on flow interpretation</li>
-              <li>dxFeed professional-grade data quality is important to you</li>
+              <li>Professional-grade real-time data quality is important to you</li>
               <li>You trade intraday or swing and want ranked AI picks daily</li>
               <li>You prefer a structured daily workflow over a community chat format</li>
             </ul>
@@ -290,7 +290,7 @@ export default function TerminalVsBlackBoxStocks() {
           <button className="cp-cta-primary">Talk to Sales →</button>
           <button className="cp-cta-secondary">Learn More</button>
         </div>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginTop: 20, textAlign: 'center' }}>5,030 active traders · 4.7★ Trustpilot · dxFeed professional data</p>
+        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginTop: 20, textAlign: 'center' }}>5,030 active traders · 4.7★ Trustpilot · professional-grade real-time data</p>
       </div>
 
       <div className="cp-legal">

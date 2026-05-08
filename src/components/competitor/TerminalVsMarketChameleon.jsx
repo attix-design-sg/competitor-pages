@@ -5,9 +5,9 @@ const COMPARISON = [
   {
     category: 'Core Data',
     rows: [
-      { feature: 'Dark pool data',     terminal: 'Real-time live prints with % activity change — powered by dxFeed',         mc: 'Not available' },
+      { feature: 'Dark pool data',     terminal: 'Real-time live prints with % activity change — professional-grade real-time data',         mc: 'Not available' },
       { feature: 'Options flow',        terminal: 'Real-time sweeps, blocks, and OI data across all major tickers',           mc: 'Limited — historical options data; 15-minute delayed live data' },
-      { feature: 'Data latency',        terminal: 'Real-time — dxFeed professional-grade infrastructure',                     mc: '15-minute delayed standard; real-time not available' },
+      { feature: 'Data latency',        terminal: 'Real-time — professional-grade data infrastructure',                     mc: '15-minute delayed standard; real-time not available' },
     ],
   },
   {
@@ -43,11 +43,11 @@ const TERMINAL_WINS = [
   },
   {
     heading: 'Real-time institutional options flow — not 15-minute delayed data',
-    body: "Market Chameleon's standard data is 15-minute delayed — the platform explicitly states that real-time data is not available. Terminal delivers real-time sweeps, blocks, and open interest data via dxFeed. In active trading, 15 minutes of delay makes live institutional flow data operationally unusable for most intraday or same-day setups.",
+    body: "Market Chameleon's standard data is 15-minute delayed — the platform explicitly states that real-time data is not available. Terminal delivers real-time sweeps, blocks, and open interest data. In active trading, 15 minutes of delay makes live institutional flow data operationally unusable for most intraday or same-day setups.",
   },
   {
     heading: 'TradeGPT AI scanner with daily ranked trade picks',
-    body: "Terminal's TradeGPT scans 10,000+ tickers every day and returns ranked picks with bullish/bearish conviction scores across 1H, 4H, and 1D timeframes. Market Chameleon does not offer an AI stock scanner — it is a research and analysis tool for evaluating options strategies historically, not a daily pick generation system.",
+    body: "TradeGPT scans 10,000+ tickers every day and returns ranked picks with bullish/bearish conviction scores across 1H, 4H, and 1D timeframes. Market Chameleon does not offer an AI stock scanner — it is a research and analysis tool for evaluating options strategies historically, not a daily pick generation system.",
   },
   {
     heading: 'Two live analyst sessions every weekday',
@@ -70,7 +70,7 @@ const FAQ = [
   },
   {
     q: 'Does Market Chameleon offer real-time data?',
-    a: "Market Chameleon explicitly states that real-time data is not available on its platform. Standard data is 15-minute delayed across its plans. This makes it well-suited for pre-trade research and strategy planning, but not for live intraday decision-making. Terminal delivers real-time dark pool prints and options flow data via dxFeed professional infrastructure — suited for traders who need live institutional signals during the trading day.",
+    a: "Market Chameleon explicitly states that real-time data is not available on its platform. Standard data is 15-minute delayed across its plans. This makes it well-suited for pre-trade research and strategy planning, but not for live intraday decision-making. Terminal delivers real-time dark pool prints and options flow data via professional-grade data infrastructure — suited for traders who need live institutional signals during the trading day.",
   },
   {
     q: 'How does the pricing compare given the different capabilities?',
@@ -146,9 +146,9 @@ export default function TerminalVsMarketChameleon() {
           <div className="cp-split-card cp-split-ws">
             <div className="cp-split-label">Terminal</div>
             <h3>Live intelligence for active decision-making</h3>
-            <p>Terminal delivers real-time dark pool prints and institutional options flow from dxFeed, interpreted by TradeGPT's AI scanner and explained by live analysts every weekday. It is built for traders who need to act on what is happening now — not study what happened historically.</p>
+            <p>Terminal delivers real-time dark pool prints and institutional options flow, interpreted by TradeGPT's AI scanner and explained by live analysts every weekday. It is built for traders who need to act on what is happening now — not study what happened historically.</p>
             <ul>
-              <li>Real-time dark pool prints — dxFeed professional data</li>
+              <li>Real-time dark pool prints — professional-grade real-time data</li>
               <li>Live sweeps, blocks, OI across all major tickers</li>
               <li>TradeGPT AI scanner — daily ranked picks with conviction scores</li>
               <li>2 live analyst sessions every weekday</li>
@@ -251,7 +251,7 @@ export default function TerminalVsMarketChameleon() {
           <button className="cp-cta-primary">Talk to Sales →</button>
           <button className="cp-cta-secondary">Learn More</button>
         </div>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginTop: 20, textAlign: 'center' }}>5,030 active traders · 4.7★ Trustpilot · dxFeed professional data</p>
+        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginTop: 20, textAlign: 'center' }}>5,030 active traders · 4.7★ Trustpilot · professional-grade real-time data</p>
       </div>
 
       <div className="cp-legal">

@@ -5,9 +5,9 @@ const COMPARISON = [
   {
     category: 'Core Data',
     rows: [
-      { feature: 'Dark pool data',      terminal: 'Real-time prints with % activity change vs baseline — powered by dxFeed',  uw: 'Dark pool data via FINRA ATS public record — real-time on paid tiers' },
+      { feature: 'Dark pool data',      terminal: 'Real-time prints with % activity change vs baseline — professional-grade real-time data',  uw: 'Dark pool data via FINRA ATS public record — real-time on paid tiers' },
       { feature: 'Options flow',         terminal: 'Sweeps, blocks, and OI data — filter by size, sentiment, expiry, ticker', uw: 'Real-time options flow tracking — filtered by type, sector, expiry, volume' },
-      { feature: 'Data infrastructure',  terminal: 'dxFeed — professional-grade data provider used by institutional desks',    uw: 'Proprietary infrastructure; FINRA ATS public record for dark pool' },
+      { feature: 'Data infrastructure',  terminal: 'Professional-grade real-time data infrastructure',    uw: 'Proprietary infrastructure; FINRA ATS public record for dark pool' },
     ],
   },
   {
@@ -50,8 +50,8 @@ const TERMINAL_WINS = [
     body: 'Every ticker in Terminal carries a bullish/bearish percentage score that integrates options flow activity, dark pool data, price action, and news sentiment into a single conviction metric. Unusual Whales offers partial sentiment indicators — the full AI scoring layer is not available.',
   },
   {
-    heading: 'dxFeed professional-grade data infrastructure',
-    body: 'Terminal is powered by dxFeed — the same professional-grade financial data provider used by institutional trading desks. Unusual Whales sources its dark pool data from FINRA ATS public records, which is a different data path with different latency characteristics.',
+    heading: 'Professional-grade real-time data infrastructure',
+    body: 'Terminal is powered by professional-grade real-time data infrastructure — the same calibre used by institutional trading desks. Unusual Whales sources its dark pool data from FINRA ATS public records, which is a different data path with different latency characteristics.',
   },
   {
     heading: 'One platform with the full intelligence stack',
@@ -60,7 +60,7 @@ const TERMINAL_WINS = [
 ]
 
 const TERMINAL_STACK = [
-  '✓  Dark pool data — dxFeed real-time prints',
+  '✓  Dark pool data — professional-grade real-time prints',
   '✓  Options flow — sweeps, blocks, OI, full filter set',
   '✓  TradeGPT AI scanner — 10,000+ tickers daily',
   '✓  2 live analyst sessions every weekday',
@@ -88,7 +88,7 @@ const FAQ = [
   },
   {
     q: 'How does the pricing compare when you factor in what\'s included?',
-    a: "Unusual Whales starts at ~$50/mo for real-time data access. To add an AI stock scanner and daily live trading sessions to match Terminal's full feature set, you would need to subscribe to additional platforms — an AI scanner runs approximately $100/mo and a live trading room subscription runs $100–150/mo, bringing the estimated total to $250–350/mo across multiple platforms. Terminal includes all three in one subscription at ~$249/mo, powered by dxFeed professional data infrastructure.",
+    a: "Unusual Whales starts at ~$50/mo for real-time data access. To add an AI stock scanner and daily live trading sessions to match Terminal's full feature set, you would need to subscribe to additional platforms — an AI scanner runs approximately $100/mo and a live trading room subscription runs $100–150/mo, bringing the estimated total to $250–350/mo across multiple platforms. Terminal includes all three in one subscription at ~$249/mo, with professional-grade real-time data infrastructure.",
   },
   {
     q: 'Does Unusual Whales have live analyst sessions?',
@@ -168,9 +168,9 @@ export default function TerminalVsUnusualWhales() {
           <div className="cp-split-card cp-split-ws">
             <div className="cp-split-label">Terminal</div>
             <h3>Dark pool + options flow + AI + live sessions, integrated</h3>
-            <p>Terminal combines real-time dark pool prints and institutional options flow from dxFeed with TradeGPT — an AI that scans 10,000+ tickers daily and surfaces ranked picks with conviction scores. Two live analysts read the same data every weekday and explain how to act on it.</p>
+            <p>Terminal combines real-time dark pool prints and institutional options flow with TradeGPT — an AI that scans 10,000+ tickers daily and surfaces ranked picks with conviction scores. Two live analysts read the same data every weekday and explain how to act on it.</p>
             <ul>
-              <li>dxFeed professional-grade real-time data</li>
+              <li>Professional-grade real-time data</li>
               <li>Dark pool prints with % activity change vs baseline</li>
               <li>Options flow — sweeps, blocks, OI across all major tickers</li>
               <li>TradeGPT AI scanner — 10,000+ tickers daily</li>
@@ -259,7 +259,7 @@ export default function TerminalVsUnusualWhales() {
               <li>You want live analyst sessions every weekday to put the data in context</li>
               <li>You trade intraday or swing and want daily ranked AI picks</li>
               <li>You want a single workspace with everything integrated</li>
-              <li>Professional-grade dxFeed data quality matters to you</li>
+              <li>Professional-grade real-time data quality matters to you</li>
             </ul>
           </div>
           <div className="cp-audience cp-audience-mf">
@@ -300,7 +300,7 @@ export default function TerminalVsUnusualWhales() {
           <button className="cp-cta-secondary">Learn More</button>
         </div>
         <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginTop: 20, textAlign: 'center' }}>
-          5,030 active traders · 4.7★ Trustpilot · dxFeed professional data
+          5,030 active traders · 4.7★ Trustpilot · professional-grade real-time data
         </p>
       </div>
 

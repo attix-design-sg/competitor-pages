@@ -5,9 +5,9 @@ const COMPARISON = [
   {
     category: 'Core Data',
     rows: [
-      { feature: 'Dark pool data',      terminal: 'Real-time prints with % activity change vs baseline — powered by dxFeed', tos: 'Not available — no dark pool visibility' },
+      { feature: 'Dark pool data',      terminal: 'Real-time prints with % activity change vs baseline — professional-grade real-time data', tos: 'Not available — no dark pool visibility' },
       { feature: 'Institutional flow',   terminal: 'Real-time sweeps, blocks, and OI data across all major tickers',          tos: 'Basic options chain data — not institutional flow or sweep detection' },
-      { feature: 'Data infrastructure',  terminal: 'dxFeed — professional-grade provider used by institutional desks',         tos: 'Charles Schwab market data feeds — standard brokerage data' },
+      { feature: 'Data infrastructure',  terminal: 'Professional-grade real-time data infrastructure',         tos: 'Charles Schwab market data feeds — standard brokerage data' },
     ],
   },
   {
@@ -39,7 +39,7 @@ const COMPARISON = [
 const TERMINAL_WINS = [
   {
     heading: 'Dark pool data — Thinkorswim has none',
-    body: "Terminal provides real-time dark pool prints with percentage activity change versus baseline, powered by dxFeed. Thinkorswim does not offer dark pool data on any configuration. If reading institutional off-exchange positioning is part of your strategy, this capability doesn't exist within Thinkorswim.",
+    body: "Terminal provides real-time dark pool prints with percentage activity change versus baseline. Thinkorswim does not offer dark pool data on any configuration. If reading institutional off-exchange positioning is part of your strategy, this capability doesn't exist within Thinkorswim.",
   },
   {
     heading: 'Institutional options flow detection — not just a basic options chain',
@@ -74,7 +74,7 @@ const FAQ = [
   },
   {
     q: 'Thinkorswim is free — how does Terminal justify its price?',
-    a: "Thinkorswim is free because it is a brokerage platform — Charles Schwab provides it to account holders as part of the brokerage relationship. Terminal is a paid market intelligence subscription. The value it provides — real-time dark pool data via dxFeed, institutional options flow, TradeGPT scanning 10,000+ tickers daily, and two live analyst sessions every weekday — is not replicated anywhere within Thinkorswim at any price. The comparison is similar to asking why a Bloomberg terminal costs money when a brokerage platform is free: they do fundamentally different things.",
+    a: "Thinkorswim is free because it is a brokerage platform — Charles Schwab provides it to account holders as part of the brokerage relationship. Terminal is a paid market intelligence subscription. The value it provides — real-time dark pool data, institutional options flow, TradeGPT scanning 10,000+ tickers daily, and two live analyst sessions every weekday — is not replicated anywhere within Thinkorswim at any price. The comparison is similar to asking why a Bloomberg terminal costs money when a brokerage platform is free: they do fundamentally different things.",
   },
   {
     q: 'Which traders is Terminal most suited for, compared to Thinkorswim users?',
@@ -148,7 +148,7 @@ export default function TerminalVsThinkorswim() {
             <h3>The intelligence layer — what to trade and why</h3>
             <p>Terminal surfaces real-time dark pool prints, institutional options flow, and AI-ranked setups every day. It tells you what institutions are positioning before it shows up on a chart. Two live analyst sessions every weekday put the signals in context. Terminal does not execute trades — it gives you the intelligence to make better ones.</p>
             <ul>
-              <li>Real-time dark pool prints — dxFeed</li>
+              <li>Real-time dark pool prints</li>
               <li>Institutional sweeps, blocks, and OI data</li>
               <li>TradeGPT AI scanner — daily ranked picks</li>
               <li>2 live specialist sessions Mon–Fri</li>
@@ -251,7 +251,7 @@ export default function TerminalVsThinkorswim() {
           <button className="cp-cta-primary">Talk to Sales →</button>
           <button className="cp-cta-secondary">Learn More</button>
         </div>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginTop: 20, textAlign: 'center' }}>5,030 active traders · 4.7★ Trustpilot · dxFeed professional data</p>
+        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginTop: 20, textAlign: 'center' }}>5,030 active traders · 4.7★ Trustpilot · professional-grade real-time data</p>
       </div>
 
       <div className="cp-legal">

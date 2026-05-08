@@ -5,7 +5,7 @@ const COMPARISON = [
   {
     category: 'Core Data',
     rows: [
-      { feature: 'Dark pool data',      terminal: 'Real-time prints with % activity change vs baseline — powered by dxFeed', bp: 'Not available' },
+      { feature: 'Dark pool data',      terminal: 'Real-time prints with % activity change vs baseline — professional-grade real-time data', bp: 'Not available' },
       { feature: 'Options flow',         terminal: 'Sweeps, blocks, and OI data across all major tickers in real time',       bp: 'Partial — options squawk available as an add-on ($281/mo annual)' },
       { feature: 'Primary data type',   terminal: 'Institutional market positioning signals — dark pool, flow, AI',           bp: 'Breaking financial news — 900,000+ stories analyzed daily' },
     ],
@@ -30,7 +30,7 @@ const COMPARISON = [
     category: 'Platform & Pricing',
     rows: [
       { feature: 'Monthly cost',   terminal: '~$249/mo ($2,995/yr) — all features included',                    bp: '$37–197/mo; options squawk is a separate add-on at ~$281/mo annual' },
-      { feature: 'Dark pool',      terminal: 'Included — real-time via dxFeed',                                  bp: 'Not available on any plan' },
+      { feature: 'Dark pool',      terminal: 'Included — real-time, professional-grade data',                                  bp: 'Not available on any plan' },
       { feature: 'Live sessions',  terminal: 'Included — 2 specialist sessions daily, Mon–Fri',                  bp: 'Not included — chat rooms only' },
     ],
   },
@@ -47,7 +47,7 @@ const TERMINAL_WINS = [
   },
   {
     heading: 'TradeGPT AI scanner producing daily ranked trade picks',
-    body: 'Terminal\'s TradeGPT scans 10,000+ tickers daily and returns ranked picks with bullish/bearish conviction scores across 1H, 4H, and 1D timeframes. Benzinga offers Benzinga AI on its highest-tier plan ($197/mo) — it is a different tool designed around news analysis and market summaries, not a daily ranked trade scanner.',
+    body: 'TradeGPT scans 10,000+ tickers daily and returns ranked picks with bullish/bearish conviction scores across 1H, 4H, and 1D timeframes. Benzinga offers Benzinga AI on its highest-tier plan ($197/mo) — it is a different tool designed around news analysis and market summaries, not a daily ranked trade scanner.',
   },
   {
     heading: 'Two live specialist sessions every weekday',
@@ -146,9 +146,9 @@ export default function TerminalVsBenzingaPro() {
           <div className="cp-split-card cp-split-ws">
             <div className="cp-split-label">Terminal</div>
             <h3>What institutions are doing before it becomes news</h3>
-            <p>Terminal shows you dark pool prints, options flow positioning, and AI-ranked setups — signals that can precede price moves before news breaks. The data is institutional positioning intelligence, powered by dxFeed professional data. Two daily live sessions help you interpret what the signals mean in real time.</p>
+            <p>Terminal shows you dark pool prints, options flow positioning, and AI-ranked setups — signals that can precede price moves before news breaks. The data is institutional positioning intelligence, from professional-grade real-time data infrastructure. Two daily live sessions help you interpret what the signals mean in real time.</p>
             <ul>
-              <li>Dark pool prints — dxFeed real-time, % activity change</li>
+              <li>Dark pool prints — real-time, % activity change</li>
               <li>Sweeps, blocks, OI data across all major tickers</li>
               <li>TradeGPT AI scanner — 10,000+ tickers, daily ranked picks</li>
               <li>2 live specialist sessions Mon–Fri</li>
@@ -213,7 +213,7 @@ export default function TerminalVsBenzingaPro() {
               <li>You want daily AI-ranked trade setups across 10,000+ tickers</li>
               <li>You want live analyst sessions focused on interpreting flow data</li>
               <li>You trade around what institutions are doing, not just news events</li>
-              <li>Professional-grade dxFeed data quality is important</li>
+              <li>Professional-grade real-time data quality is important</li>
             </ul>
           </div>
           <div className="cp-audience cp-audience-mf">
@@ -251,7 +251,7 @@ export default function TerminalVsBenzingaPro() {
           <button className="cp-cta-primary">Talk to Sales →</button>
           <button className="cp-cta-secondary">Learn More</button>
         </div>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginTop: 20, textAlign: 'center' }}>5,030 active traders · 4.7★ Trustpilot · dxFeed professional data</p>
+        <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginTop: 20, textAlign: 'center' }}>5,030 active traders · 4.7★ Trustpilot · professional-grade real-time data</p>
       </div>
 
       <div className="cp-legal">
